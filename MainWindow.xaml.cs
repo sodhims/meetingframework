@@ -564,17 +564,72 @@ namespace MeetingFramework
         {
             using (var writer = new StreamWriter(filePath))
             {
+                writer.WriteLine("================================================");
+                writer.WriteLine($"     {meeting.ProjectName ?? "ISE401 - CAPSTONE"} MEETING REPORT");
+                writer.WriteLine("================================================");
+                writer.WriteLine();
+                writer.WriteLine($"Meeting Date: {meeting.MeetingDate}");
+                writer.WriteLine($"Time: {meeting.StartTime} - {meeting.EndTime}");
+                writer.WriteLine($"Facilitator: {meeting.Facilitator}");
+                writer.WriteLine($"Attendees: {string.Join(", ", meeting.Attendees)}");
+                writer.WriteLine();
+                
+                writer.WriteLine("1. INCOMING TASKS REVIEW");
+                writer.WriteLine("------------------------");
+                if (meeting.IncomingTasks.Count == 0)
+                {
+                    writer.WriteLine("(No incoming tasks)");
+                }
+                else
+                {
+                    foreach (var task in meeting.IncomingTasks)
+                    {
+                        writer.WriteLine($"Who: {task.Who}");
+                        writer.WriteLine($"What: {task.What}");
+                        writer.WriteLine($"When: {task.When}");
+                        writer.WriteLine($"Status: {task.Status}");
+                        writer.WriteLine($"Notes: {task.Notes}");
+                        writer.WriteLine();
+                    }
+                }
+                
+                writer.WriteLine("2. DISCUSSION & DECISIONS");
+                writer.WriteLine("------------------------");
+                if (meeting.DiscussionPoints.Count == 0)
+                {
+                    writer.WriteLine("(No discussion points recorded)");
+                }
+                else
+                {
+                    foreach (var point in meeting.DiscussionPoints)
+                    {
+                        writer.WriteLine($"• {point}");
+                    }
+                }
+                writer.WriteLine();
+                
                 writer.WriteLine("3. NEW/UPDATED TASK ASSIGNMENTS");
                 writer.WriteLine("-------------------------------");
-                foreach (var task in meeting.NewTasks)
+                if (meeting.NewTasks.Count == 0)
                 {
-                    writer.WriteLine($"Who: {task.Who}");
-                    writer.WriteLine($"What: {task.What}");
-                    writer.WriteLine($"When: {task.When}");
-                    writer.WriteLine($"Dependencies: {task.Dependencies}");
-                    writer.WriteLine($"Notes: {task.Notes}");
-                    writer.WriteLine();
+                    writer.WriteLine("(No new tasks assigned)");
                 }
+                else
+                {
+                    foreach (var task in meeting.NewTasks)
+                    {
+                        writer.WriteLine($"Who: {task.Who}");
+                        writer.WriteLine($"What: {task.What}");
+                        writer.WriteLine($"When: {task.When}");
+                        writer.WriteLine($"Dependencies: {task.Dependencies}");
+                        writer.WriteLine($"Notes: {task.Notes}");
+                        writer.WriteLine();
+                    }
+                }
+                
+                writer.WriteLine("================================================");
+                writer.WriteLine($"Meeting recorded: {meeting.CreatedAt:yyyy-MM-dd HH:mm:ss}");
+                writer.WriteLine("================================================");
             }
         }
 
@@ -760,34 +815,4 @@ namespace MeetingFramework
         protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
-}("================================================");
-                writer.WriteLine($"     {meeting.ProjectName ?? "ISE401 - CAPSTONE"} MEETING REPORT");
-                writer.WriteLine("================================================");
-                writer.WriteLine();
-                writer.WriteLine($"Meeting Date: {meeting.MeetingDate}");
-                writer.WriteLine($"Time: {meeting.StartTime} - {meeting.EndTime}");
-                writer.WriteLine($"Facilitator: {meeting.Facilitator}");
-                writer.WriteLine($"Attendees: {string.Join(", ", meeting.Attendees)}");
-                writer.WriteLine();
-                
-                writer.WriteLine("1. INCOMING TASKS REVIEW");
-                writer.WriteLine("------------------------");
-                foreach (var task in meeting.IncomingTasks)
-                {
-                    writer.WriteLine($"Who: {task.Who}");
-                    writer.WriteLine($"What: {task.What}");
-                    writer.WriteLine($"When: {task.When}");
-                    writer.WriteLine($"Status: {task.Status}");
-                    writer.WriteLine($"Notes: {task.Notes}");
-                    writer.WriteLine();
-                }
-                
-                writer.WriteLine("2. DISCUSSION & DECISIONS");
-                writer.WriteLine("------------------------");
-                foreach (var point in meeting.DiscussionPoints)
-                {
-                    writer.WriteLine($"• {point}");
-                }
-                writer.WriteLine();
-                
-                writer.WriteLine
+}

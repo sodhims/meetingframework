@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\MeetingFramework\\MeetingFramework.csproj",
+      "projectUniqueName": "C:\\MeetingFramework\\MeetingFramework.csproj",
       "projectName": "MeetingFramework",
-      "projectPath": "c:\\MeetingFramework\\MeetingFramework.csproj",
+      "projectPath": "C:\\MeetingFramework\\MeetingFramework.csproj",
       "packagesPath": "C:\\Users\\sodhi\\.nuget\\packages\\",
-      "outputPath": "c:\\MeetingFramework\\obj\\",
+      "outputPath": "C:\\MeetingFramework\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -39,6 +39,12 @@
                 <MenuItem Header="_History" Click="ViewHistory_Click"/>
                 <MenuItem Header="_Clear All" Click="ClearAll_Click"/>
             </MenuItem>
+            <MenuItem Header="_Setup">
+                <MenuItem Header="_Team Setup..." Click="Setup_Click"/>
+                <Separator/>
+                <MenuItem Header="_Migrate Tasks" Click="MigrateTasks_Click" 
+                         ToolTip="Move incomplete incoming tasks to new tasks"/>
+            </MenuItem>
         </Menu>
 
         <!-- Toolbar -->
@@ -75,6 +81,19 @@
                     <TextBlock Text="History"/>
                 </StackPanel>
             </Button>
+            <Separator/>
+            <Button Click="Setup_Click" ToolTip="Team Setup">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="⚙️" Margin="0,0,5,0"/>
+                    <TextBlock Text="Setup"/>
+                </StackPanel>
+            </Button>
+            <Button Click="MigrateTasks_Click" ToolTip="Migrate incomplete tasks to new tasks">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="➡️" Margin="0,0,5,0"/>
+                    <TextBlock Text="Migrate Tasks"/>
+                </StackPanel>
+            </Button>
         </ToolBar>
 
         <!-- Main Content -->
@@ -105,6 +124,10 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="10"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
                             <Label Grid.Row="0" Grid.Column="0" Content="Meeting Date:" FontWeight="Bold"/>
@@ -114,23 +137,84 @@
                                        SelectedDateFormat="Short"/>
 
                             <!-- Vertical Separator -->
-                            <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="3"
+                            <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="7"
                                    BorderBrush="LightGray" 
                                    BorderThickness="1,0,0,0" 
                                    Margin="10,0"/>
 
                             <Label Grid.Row="0" Grid.Column="3" Content="Facilitator:" FontWeight="Bold"/>
-                            <TextBox Grid.Row="0" Grid.Column="4" 
-                                    Name="txtFacilitator" 
+                            <ComboBox Grid.Row="0" Grid.Column="4" 
+                                    Name="cmbFacilitator" 
+                                    IsEditable="True"
                                     Margin="5,2"
-                                    VerticalContentAlignment="Center"/>
+                                    DisplayMemberPath="Name"
+                                    SelectedValuePath="Name"/>
 
-                            <Label Grid.Row="2" Grid.Column="0" Content="Attendees:" FontWeight="Bold"/>
-                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" 
-                                    Name="txtAttendees" 
+                            <Label Grid.Row="2" Grid.Column="0" Content="Start Time:" FontWeight="Bold"/>
+                            <Grid Grid.Row="2" Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Name="txtStartTime" 
+                                        Margin="5,2"
+                                        VerticalContentAlignment="Center"
+                                        Text="09:00 AM"/>
+                                <Button Grid.Column="1" Name="btnNowStart" 
+                                       Content="Now" 
+                                       Width="40" 
+                                       Margin="2"
+                                       Click="btnNowStart_Click"/>
+                            </Grid>
+
+                            <Label Grid.Row="2" Grid.Column="3" Content="End Time:" FontWeight="Bold"/>
+                            <Grid Grid.Row="2" Grid.Column="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Name="txtEndTime" 
+                                        Margin="5,2"
+                                        VerticalContentAlignment="Center"/>
+                                <Button Grid.Column="1" Name="btnNowEnd" 
+                                       Content="Now" 
+                                       Width="40" 
+                                       Margin="2"
+                                       Click="btnNowEnd_Click"/>
+                            </Grid>
+
+                            <Label Grid.Row="4" Grid.Column="0" Content="Team Attendees:" FontWeight="Bold"/>
+                            <ListBox Grid.Row="4" Grid.Column="1" 
+                                    Name="lstAttendees" 
+                                    Height="60"
+                                    SelectionMode="Multiple"
+                                    Margin="5,2">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Item.Name}" 
+                                                 IsChecked="{Binding IsSelected}"
+                                                 Margin="2"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <Label Grid.Row="4" Grid.Column="3" Content="External Invitees:" FontWeight="Bold"/>
+                            <TextBox Grid.Row="4" Grid.Column="4" 
+                                    Name="txtExternalAttendees" 
+                                    Height="60"
                                     Margin="5,2"
-                                    VerticalContentAlignment="Center"
-                                    ToolTip="Enter comma-separated names"/>
+                                    TextWrapping="Wrap"
+                                    AcceptsReturn="True"
+                                    VerticalScrollBarVisibility="Auto"
+                                    ToolTip="Enter comma-separated names or one per line"/>
+
+                            <CheckBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                                     Name="chkAutoCalculateEnd" 
+                                     Content="Auto-calculate end time (60 min)" 
+                                     IsChecked="True"
+                                     Margin="5,2"
+                                     Checked="chkAutoCalculateEnd_Changed"
+                                     Unchecked="chkAutoCalculateEnd_Changed"/>
                         </Grid>
                     </Border>
                 </GroupBox>

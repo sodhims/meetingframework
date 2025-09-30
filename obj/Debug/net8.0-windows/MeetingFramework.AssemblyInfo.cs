@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MeetingFramework")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53845bb7d5246e19b456afa50d872ad837281f74")]
 [assembly: System.Reflection.AssemblyProductAttribute("MeetingFramework")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MeetingFramework")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

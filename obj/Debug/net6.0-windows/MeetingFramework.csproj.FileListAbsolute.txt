@@ -1,5 +1,0 @@
-c:\MeetingFramework\obj\Debug\net6.0-windows\MainWindow.baml
-c:\MeetingFramework\obj\Debug\net6.0-windows\TaskDialog.baml
-c:\MeetingFramework\obj\Debug\net6.0-windows\MainWindow.g.cs
-c:\MeetingFramework\obj\Debug\net6.0-windows\TaskDialog.g.cs
-c:\MeetingFramework\obj\Debug\net6.0-windows\MeetingFramework_MarkupCompile.cache
