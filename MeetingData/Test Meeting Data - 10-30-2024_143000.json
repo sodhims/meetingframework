@@ -1,0 +1,102 @@
+{
+  "meetingDate": "10/30/2024",
+  "facilitator": "John Smith",
+  "attendees": [
+    "Alice Johnson",
+    "Bob Williams",
+    "Charlie Davis",
+    "Diana Miller",
+    "Eric Brown"
+  ],
+  "incomingTasks": [
+    {
+      "who": "Alice Johnson",
+      "what": "Complete design specifications for new UI components",
+      "when": "10/28/2024",
+      "status": "Completed",
+      "notes": "Delivered on time, reviewed by team"
+    },
+    {
+      "who": "Bob Williams",
+      "what": "Set up development environment for new team members",
+      "when": "10/29/2024",
+      "status": "Completed",
+      "notes": "All accounts created and tested"
+    },
+    {
+      "who": "Charlie Davis",
+      "what": "Research database optimization techniques",
+      "when": "10/30/2024",
+      "status": "In Progress",
+      "notes": "Found three potential solutions, need team input"
+    },
+    {
+      "who": "Diana Miller",
+      "what": "Contact vendors for hardware quotes",
+      "when": "10/30/2024",
+      "status": "Blocked",
+      "notes": "Waiting for budget approval from finance"
+    },
+    {
+      "who": "Eric Brown",
+      "what": "Update project documentation",
+      "when": "10/25/2024",
+      "status": "Delayed",
+      "notes": "Unexpected API changes required major revisions"
+    }
+  ],
+  "discussionPoints": [
+    "Q4 budget has been approved with a 15% increase for infrastructure improvements",
+    "Client requested timeline acceleration - need to assess feasibility",
+    "New security requirements from IT department must be incorporated",
+    "Team proposed switching to agile methodology for better flexibility",
+    "Performance benchmarks show 30% improvement after recent optimizations",
+    "Need to schedule training sessions for new software tools",
+    "Decision made to postpone non-critical features to next sprint"
+  ],
+  "newTasks": [
+    {
+      "who": "Alice Johnson",
+      "what": "Create wireframes for mobile application",
+      "when": "11/06/2024",
+      "dependencies": "UI specifications approval",
+      "notes": "Focus on responsive design patterns"
+    },
+    {
+      "who": "Bob Williams",
+      "what": "Implement authentication module",
+      "when": "11/08/2024",
+      "dependencies": "Security requirements document",
+      "notes": "Use OAuth 2.0 standards"
+    },
+    {
+      "who": "Charlie Davis",
+      "what": "Optimize database queries for report generation",
+      "when": "11/05/2024",
+      "dependencies": "None",
+      "notes": "Priority: High - affects system performance"
+    },
+    {
+      "who": "Diana Miller",
+      "what": "Coordinate with vendors for equipment delivery",
+      "when": "11/15/2024",
+      "dependencies": "Budget approval, PO creation",
+      "notes": "Ensure delivery before month end"
+    },
+    {
+      "who": "Eric Brown",
+      "what": "Conduct code review for feature branch",
+      "when": "11/01/2024",
+      "dependencies": "Development completion",
+      "notes": "Include security and performance checks"
+    },
+    {
+      "who": "Alice Johnson",
+      "what": "Prepare presentation for stakeholder meeting",
+      "when": "11/12/2024",
+      "dependencies": "Monthly metrics report",
+      "notes": "Include ROI analysis and timeline"
+    }
+  ],
+  "createdAt": "2024-10-30T14:30:00"
+}

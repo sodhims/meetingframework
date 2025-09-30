@@ -1,0 +1,103 @@
+{
+  "meetingDate": "11/06/2024",
+  "facilitator": "John Smith",
+  "attendees": [
+    "Alice Johnson",
+    "Bob Williams",
+    "Charlie Davis",
+    "Diana Miller",
+    "Eric Brown",
+    "Frank Thomas"
+  ],
+  "incomingTasks": [
+    {
+      "who": "Alice Johnson",
+      "what": "Create wireframes for mobile application",
+      "when": "11/06/2024",
+      "status": "Completed",
+      "notes": "From meeting 10/30/2024 - Delivered with 3 design variations"
+    },
+    {
+      "who": "Bob Williams",
+      "what": "Implement authentication module",
+      "when": "11/08/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024 - 70% complete, on track"
+    },
+    {
+      "who": "Charlie Davis",
+      "what": "Optimize database queries for report generation",
+      "when": "11/05/2024",
+      "status": "Completed",
+      "notes": "From meeting 10/30/2024 - Query time reduced by 45%"
+    },
+    {
+      "who": "Diana Miller",
+      "what": "Coordinate with vendors for equipment delivery",
+      "when": "11/15/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024 - PO submitted, awaiting confirmation"
+    },
+    {
+      "who": "Eric Brown",
+      "what": "Conduct code review for feature branch",
+      "when": "11/01/2024",
+      "status": "Completed",
+      "notes": "From meeting 10/30/2024 - Found and fixed 3 critical issues"
+    },
+    {
+      "who": "Alice Johnson",
+      "what": "Prepare presentation for stakeholder meeting",
+      "when": "11/12/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024 - Draft ready for review"
+    }
+  ],
+  "discussionPoints": [
+    "Wireframe designs approved by product team with minor revisions",
+    "Authentication module integration test scheduled for next week",
+    "Database optimization resulted in significant performance gains",
+    "New team member Frank Thomas joining as QA lead",
+    "Client expressed satisfaction with current progress",
+    "Need to address technical debt in legacy modules",
+    "Proposed hackathon for innovation ideas next month"
+  ],
+  "newTasks": [
+    {
+      "who": "Alice Johnson",
+      "what": "Revise wireframes based on feedback",
+      "when": "11/10/2024",
+      "dependencies": "Product team feedback document",
+      "notes": "Minor adjustments to navigation flow"
+    },
+    {
+      "who": "Frank Thomas",
+      "what": "Create comprehensive test plan for Q4 release",
+      "when": "11/13/2024",
+      "dependencies": "Feature specifications",
+      "notes": "Include automated and manual test cases"
+    },
+    {
+      "who": "Bob Williams",
+      "what": "Complete authentication module and deploy to staging",
+      "when": "11/08/2024",
+      "dependencies": "Code review completion",
+      "notes": "Ensure all security tests pass"
+    },
+    {
+      "who": "Charlie Davis",
+      "what": "Document database optimization procedures",
+      "when": "11/09/2024",
+      "dependencies": "None",
+      "notes": "Create runbook for future optimizations"
+    },
+    {
+      "who": "Eric Brown",
+      "what": "Research and propose CI/CD improvements",
+      "when": "11/20/2024",
+      "dependencies": "Current pipeline analysis",
+      "notes": "Focus on deployment time reduction"
+    }
+  ],
+  "createdAt": "2024-11-06T10:00:00"
+}

@@ -1,0 +1,119 @@
+<Window x:Class="MeetingFramework.TaskDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Task Details" 
+        Height="450" 
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <!-- Who -->
+            <Label Content="Who:" FontWeight="Bold"/>
+            <TextBox Name="txtWho" 
+                    Margin="0,0,0,10" 
+                    KeyDown="OnEnterKeyDown"/>
+
+            <!-- What -->
+            <Label Content="What:" FontWeight="Bold"/>
+            <TextBox Name="txtWhat" 
+                    Height="60" 
+                    TextWrapping="Wrap" 
+                    AcceptsReturn="True"
+                    VerticalScrollBarVisibility="Auto"
+                    Margin="0,0,0,10"/>
+
+            <!-- When -->
+            <Label Content="When (Due Date):" FontWeight="Bold"/>
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBox Grid.Column="0" 
+                        Name="txtWhen" 
+                        LostFocus="txtWhen_LostFocus"
+                        KeyDown="OnEnterKeyDown"
+                        ToolTip="Enter date (MM/DD/YYYY) or use: +7 for 7 days, 'tomorrow', 'next week', 'eom' for end of month"/>
+                <Button Grid.Column="1" 
+                       Name="btnPickDate" 
+                       Content="📅" 
+                       Width="30" 
+                       Margin="5,0,0,0"
+                       Click="btnPickDate_Click"
+                       ToolTip="Pick from calendar"/>
+            </Grid>
+
+            <!-- Status (for Incoming Tasks) -->
+            <Label Name="lblStatus" Content="Status:" FontWeight="Bold"/>
+            <ComboBox Name="cmbStatus" Margin="0,0,0,10">
+                <ComboBoxItem>Completed</ComboBoxItem>
+                <ComboBoxItem>In Progress</ComboBoxItem>
+                <ComboBoxItem>Blocked</ComboBoxItem>
+                <ComboBoxItem>Delayed</ComboBoxItem>
+            </ComboBox>
+
+            <!-- Dependencies (for New Tasks) -->
+            <Label Name="lblDependencies" Content="Dependencies:" FontWeight="Bold" Visibility="Collapsed"/>
+            <TextBox Name="txtDependencies" 
+                    Margin="0,0,0,10" 
+                    Visibility="Collapsed"
+                    KeyDown="OnEnterKeyDown"/>
+
+            <!-- Notes -->
+            <Label Content="Notes:" FontWeight="Bold"/>
+            <TextBox Name="txtNotes" 
+                    Height="60" 
+                    TextWrapping="Wrap" 
+                    AcceptsReturn="True"
+                    VerticalScrollBarVisibility="Auto"/>
+
+            <!-- Date Format Help -->
+            <Border BorderBrush="LightGray" 
+                   BorderThickness="1" 
+                   CornerRadius="3" 
+                   Margin="0,10,0,0" 
+                   Padding="10"
+                   Background="#FFF0F0F0">
+                <StackPanel>
+                    <TextBlock FontWeight="Bold" Text="Date Entry Tips:" Margin="0,0,0,5"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="11">
+                        • Use +N for N days from today (e.g., +7 = 1 week)
+                        • Keywords: today, tomorrow, next week, eow (end of week), eom (end of month)
+                        • Or enter date as MM/DD/YYYY
+                        • Click 📅 to pick from calendar
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="1" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,10,0,0">
+            <Button Name="btnOK" 
+                   Content="OK" 
+                   Width="80" 
+                   Margin="0,0,10,0"
+                   Click="btnOK_Click"
+                   IsDefault="True"/>
+            <Button Name="btnCancel" 
+                   Content="Cancel" 
+                   Width="80"
+                   Click="btnCancel_Click"
+                   IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,209 @@
+<Window x:Class="MeetingFramework.EnhancedTaskDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Task Details" 
+        Height="500" 
+        Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Who -->
+                <Label Content="Assigned To:" FontWeight="Bold"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <ComboBox Grid.Column="0" 
+                             Name="cmbWho" 
+                             IsEditable="True"
+                             Margin="0,0,0,10"
+                             DisplayMemberPath="Name"
+                             SelectedValuePath="Name"
+                             KeyDown="OnEnterKeyDown"
+                             ToolTip="Select from team members or type a custom name"/>
+                    
+                    <CheckBox Grid.Column="1" 
+                             Name="chkMultipleAssignees" 
+                             Content="Multiple" 
+                             Margin="5,0,0,10"
+                             VerticalAlignment="Center"
+                             Checked="chkMultipleAssignees_Changed"
+                             Unchecked="chkMultipleAssignees_Changed"
+                             ToolTip="Check to assign to multiple people"/>
+                </Grid>
+                
+                <!-- Multiple assignees list (hidden by default) -->
+                <ListBox Name="lstMultipleAssignees" 
+                        Height="80" 
+                        Margin="0,0,0,10"
+                        SelectionMode="Multiple"
+                        Visibility="Collapsed">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Name}" 
+                                     IsChecked="{Binding IsSelected}"
+                                     Margin="2"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- What -->
+                <Label Content="Task Description:" FontWeight="Bold"/>
+                <TextBox Name="txtWhat" 
+                        Height="80" 
+                        TextWrapping="Wrap" 
+                        AcceptsReturn="True"
+                        VerticalScrollBarVisibility="Auto"
+                        Margin="0,0,0,10"/>
+
+                <!-- When -->
+                <Label Content="Due Date:" FontWeight="Bold"/>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0" 
+                            Name="txtWhen" 
+                            LostFocus="txtWhen_LostFocus"
+                            KeyDown="OnEnterKeyDown"
+                            ToolTip="Enter date (MM/DD/YYYY) or use: +7 for 7 days, 'tomorrow', 'next week', 'eom' for end of month"/>
+                    <Button Grid.Column="1" 
+                           Name="btnPickDate" 
+                           Content="📅" 
+                           Width="30" 
+                           Margin="5,0,0,0"
+                           Click="btnPickDate_Click"
+                           ToolTip="Pick from calendar"/>
+                    <ComboBox Grid.Column="2" 
+                             Name="cmbQuickDates" 
+                             Width="100" 
+                             Margin="5,0,0,0"
+                             SelectionChanged="cmbQuickDates_SelectionChanged">
+                        <ComboBoxItem>Today</ComboBoxItem>
+                        <ComboBoxItem>Tomorrow</ComboBoxItem>
+                        <ComboBoxItem>In 3 Days</ComboBoxItem>
+                        <ComboBoxItem>Next Week</ComboBoxItem>
+                        <ComboBoxItem>In 2 Weeks</ComboBoxItem>
+                        <ComboBoxItem>Next Month</ComboBoxItem>
+                        <ComboBoxItem>End of Week</ComboBoxItem>
+                        <ComboBoxItem>End of Month</ComboBoxItem>
+                    </ComboBox>
+                </Grid>
+
+                <!-- Priority (new field) -->
+                <Label Content="Priority:" FontWeight="Bold"/>
+                <ComboBox Name="cmbPriority" Margin="0,0,0,10">
+                    <ComboBoxItem>Low</ComboBoxItem>
+                    <ComboBoxItem IsSelected="True">Normal</ComboBoxItem>
+                    <ComboBoxItem>High</ComboBoxItem>
+                    <ComboBoxItem>Critical</ComboBoxItem>
+                </ComboBox>
+
+                <!-- Status (for Incoming Tasks) -->
+                <Label Name="lblStatus" Content="Status:" FontWeight="Bold"/>
+                <ComboBox Name="cmbStatus" Margin="0,0,0,10">
+                    <ComboBoxItem>Not Started</ComboBoxItem>
+                    <ComboBoxItem>Completed</ComboBoxItem>
+                    <ComboBoxItem IsSelected="True">In Progress</ComboBoxItem>
+                    <ComboBoxItem>Blocked</ComboBoxItem>
+                    <ComboBoxItem>Delayed</ComboBoxItem>
+                </ComboBox>
+
+                <!-- Dependencies (for New Tasks) -->
+                <Label Name="lblDependencies" Content="Dependencies/Blockers:" FontWeight="Bold" Visibility="Collapsed"/>
+                <Grid Name="gridDependencies" Margin="0,0,0,10" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0" 
+                            Name="txtDependencies" 
+                            KeyDown="OnEnterKeyDown"/>
+                    
+                    <ComboBox Grid.Column="1" 
+                             Name="cmbDependencyTemplates"
+                             Width="120"
+                             Margin="5,0,0,0"
+                             SelectionChanged="cmbDependencyTemplates_SelectionChanged">
+                        <ComboBoxItem>None</ComboBoxItem>
+                        <ComboBoxItem>Waiting on...</ComboBoxItem>
+                        <ComboBoxItem>After task...</ComboBoxItem>
+                        <ComboBoxItem>Requires approval</ComboBoxItem>
+                        <ComboBoxItem>External dependency</ComboBoxItem>
+                    </ComboBox>
+                </Grid>
+
+                <!-- Notes -->
+                <Label Content="Notes/Comments:" FontWeight="Bold"/>
+                <TextBox Name="txtNotes" 
+                        Height="60" 
+                        TextWrapping="Wrap" 
+                        AcceptsReturn="True"
+                        VerticalScrollBarVisibility="Auto"/>
+
+                <!-- Date Format Help -->
+                <Expander Header="Quick Help" Margin="0,10,0,0">
+                    <Border BorderBrush="LightGray" 
+                           BorderThickness="1" 
+                           CornerRadius="3" 
+                           Margin="0,5,0,0" 
+                           Padding="10"
+                           Background="#FFF0F0F0">
+                        <StackPanel>
+                            <TextBlock FontWeight="Bold" Text="Date Entry Tips:" Margin="0,0,0,5"/>
+                            <TextBlock TextWrapping="Wrap" FontSize="11">
+                                • Use +N for N days from today (e.g., +7 = 1 week)
+                                • Keywords: today, tomorrow, next week, eow (end of week), eom (end of month)
+                                • Or enter date as MM/DD/YYYY
+                                • Use the calendar button or quick dates dropdown
+                            </TextBlock>
+                            <TextBlock FontWeight="Bold" Text="Priority Guidelines:" Margin="0,10,0,5"/>
+                            <TextBlock TextWrapping="Wrap" FontSize="11">
+                                • Critical: Must be done ASAP, blocking other work
+                                • High: Important, should be prioritized
+                                • Normal: Standard priority
+                                • Low: Can be deferred if needed
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="1" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,10,0,0">
+            <Button Name="btnOK" 
+                   Content="OK" 
+                   Width="80" 
+                   Margin="0,0,10,0"
+                   Click="btnOK_Click"
+                   IsDefault="True"/>
+            <Button Name="btnCancel" 
+                   Content="Cancel" 
+                   Width="80"
+                   Click="btnCancel_Click"
+                   IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

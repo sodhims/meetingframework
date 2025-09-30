@@ -1,0 +1,415 @@
+<Window x:Class="MeetingFramework.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ISE401 - Capstone Meeting Task Manager" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menu Bar -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New Meeting" Click="NewMeeting_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/new.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save Meeting" Click="SaveMeeting_Click">
+                    <MenuItem.Icon>
+                        <Image Source="/Images/save.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="_Import..." Click="ImportMeeting_Click"/>
+                <MenuItem Header="_Export..." Click="ExportMeeting_Click"/>
+                <Separator/>
+                <MenuItem Header="E_xit" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="_History" Click="ViewHistory_Click"/>
+                <MenuItem Header="_Clear All" Click="ClearAll_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <ToolBar Grid.Row="1">
+            <Button Click="NewMeeting_Click" ToolTip="New Meeting">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📄" Margin="0,0,5,0"/>
+                    <TextBlock Text="New"/>
+                </StackPanel>
+            </Button>
+            <Button Click="SaveMeeting_Click" ToolTip="Save Meeting">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="💾" Margin="0,0,5,0"/>
+                    <TextBlock Text="Save"/>
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <Button Click="ImportMeeting_Click" ToolTip="Import">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📥" Margin="0,0,5,0"/>
+                    <TextBlock Text="Import"/>
+                </StackPanel>
+            </Button>
+            <Button Click="ExportMeeting_Click" ToolTip="Export">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📤" Margin="0,0,5,0"/>
+                    <TextBlock Text="Export"/>
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <Button Click="ViewHistory_Click" ToolTip="View History">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📚" Margin="0,0,5,0"/>
+                    <TextBlock Text="History"/>
+                </StackPanel>
+            </Button>
+        </ToolBar>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="10" ShowGridLines="False">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Meeting Information -->
+                <GroupBox Grid.Row="0" Header="Meeting Information" Margin="0,0,0,10" BorderThickness="2">
+                    <Border BorderBrush="LightGray" BorderThickness="0,1,0,0" Margin="0,5,0,0">
+                        <Grid Margin="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="Meeting Date:" FontWeight="Bold"/>
+                            <DatePicker Grid.Row="0" Grid.Column="1" 
+                                       Name="dpMeetingDate" 
+                                       Margin="5,2"
+                                       SelectedDateFormat="Short"/>
+
+                            <!-- Vertical Separator -->
+                            <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="3"
+                                   BorderBrush="LightGray" 
+                                   BorderThickness="1,0,0,0" 
+                                   Margin="10,0"/>
+
+                            <Label Grid.Row="0" Grid.Column="3" Content="Facilitator:" FontWeight="Bold"/>
+                            <TextBox Grid.Row="0" Grid.Column="4" 
+                                    Name="txtFacilitator" 
+                                    Margin="5,2"
+                                    VerticalContentAlignment="Center"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" Content="Attendees:" FontWeight="Bold"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" 
+                                    Name="txtAttendees" 
+                                    Margin="5,2"
+                                    VerticalContentAlignment="Center"
+                                    ToolTip="Enter comma-separated names"/>
+                        </Grid>
+                    </Border>
+                </GroupBox>
+
+                <!-- Incoming Tasks -->
+                <GroupBox Grid.Row="1" Header="1. Incoming Tasks Review" Margin="0,0,0,10" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="200"/>
+                        </Grid.RowDefinitions>
+
+                        <ToolBar Grid.Row="0" Background="WhiteSmoke">
+                            <Button Click="AddIncomingTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="➕" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Add"/>
+                                </StackPanel>
+                            </Button>
+                            <Separator/>
+                            <Button Click="EditIncomingTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✏️" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Edit"/>
+                                </StackPanel>
+                            </Button>
+                            <Separator/>
+                            <Button Click="DeleteIncomingTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗑️" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Delete"/>
+                                </StackPanel>
+                            </Button>
+                        </ToolBar>
+
+                        <Border Grid.Row="1" BorderBrush="LightGray" BorderThickness="1" Margin="5">
+                            <DataGrid Name="dgIncomingTasks"
+                                     AutoGenerateColumns="False"
+                                     CanUserAddRows="False"
+                                     GridLinesVisibility="All"
+                                     AlternatingRowBackground="AliceBlue"
+                                     VerticalGridLinesBrush="LightGray"
+                                     HorizontalGridLinesBrush="LightGray">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Who" Binding="{Binding Who}" Width="100">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightSteelBlue"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="What" Binding="{Binding What}" Width="*">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightSteelBlue"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="When" Binding="{Binding When}" Width="100">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightSteelBlue"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridComboBoxColumn Header="Status" 
+                                                           SelectedItemBinding="{Binding Status}" 
+                                                           Width="120">
+                                        <DataGridComboBoxColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightSteelBlue"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridComboBoxColumn.HeaderStyle>
+                                        <DataGridComboBoxColumn.ElementStyle>
+                                            <Style TargetType="ComboBox">
+                                                <Setter Property="ItemsSource">
+                                                    <Setter.Value>
+                                                        <x:Array Type="sys:String" 
+                                                               xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                                            <sys:String>Completed</sys:String>
+                                                            <sys:String>In Progress</sys:String>
+                                                            <sys:String>Blocked</sys:String>
+                                                            <sys:String>Delayed</sys:String>
+                                                        </x:Array>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </DataGridComboBoxColumn.ElementStyle>
+                                        <DataGridComboBoxColumn.EditingElementStyle>
+                                            <Style TargetType="ComboBox">
+                                                <Setter Property="ItemsSource">
+                                                    <Setter.Value>
+                                                        <x:Array Type="sys:String" 
+                                                               xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                                            <sys:String>Completed</sys:String>
+                                                            <sys:String>In Progress</sys:String>
+                                                            <sys:String>Blocked</sys:String>
+                                                            <sys:String>Delayed</sys:String>
+                                                        </x:Array>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </DataGridComboBoxColumn.EditingElementStyle>
+                                    </DataGridComboBoxColumn>
+                                    <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="200">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightSteelBlue"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </Grid>
+                </GroupBox>
+
+                <!-- Discussion & Decisions -->
+                <GroupBox Grid.Row="2" Header="2. Discussion &amp; Decisions" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="150"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBox Grid.Column="0" 
+                                    Name="txtNewDiscussion" 
+                                    Margin="5"
+                                    KeyDown="txtNewDiscussion_KeyDown"/>
+                            <Button Grid.Column="1" 
+                                   Content="Add Point" 
+                                   Click="AddDiscussionPoint_Click" 
+                                   Margin="5" 
+                                   Padding="10,5"/>
+                            <Button Grid.Column="2" 
+                                   Content="Delete Selected" 
+                                   Click="DeleteDiscussionPoint_Click" 
+                                   Margin="5" 
+                                   Padding="10,5"/>
+                        </Grid>
+
+                        <ListBox Grid.Row="1" 
+                                Name="lbDiscussionPoints"
+                                Margin="5"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="5"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </GroupBox>
+
+                <!-- New Tasks -->
+                <GroupBox Grid.Row="3" Header="3. New/Updated Task Assignments" Margin="0,0,0,10" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="200"/>
+                        </Grid.RowDefinitions>
+
+                        <ToolBar Grid.Row="0" Background="WhiteSmoke">
+                            <Button Click="AddNewTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="➕" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Add"/>
+                                </StackPanel>
+                            </Button>
+                            <Separator/>
+                            <Button Click="EditNewTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✏️" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Edit"/>
+                                </StackPanel>
+                            </Button>
+                            <Separator/>
+                            <Button Click="DeleteNewTask_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗑️" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Delete"/>
+                                </StackPanel>
+                            </Button>
+                        </ToolBar>
+
+                        <Border Grid.Row="1" BorderBrush="LightGray" BorderThickness="1" Margin="5">
+                            <DataGrid Name="dgNewTasks"
+                                     AutoGenerateColumns="False"
+                                     CanUserAddRows="False"
+                                     GridLinesVisibility="All"
+                                     AlternatingRowBackground="Honeydew"
+                                     VerticalGridLinesBrush="LightGray"
+                                     HorizontalGridLinesBrush="LightGray">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Who" Binding="{Binding Who}" Width="100">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightGreen"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="What" Binding="{Binding What}" Width="*">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightGreen"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="When" Binding="{Binding When}" Width="100">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightGreen"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="Dependencies" Binding="{Binding Dependencies}" Width="150">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightGreen"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="200">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="LightGreen"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="BorderBrush" Value="Gray"/>
+                                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="3">
+            <StatusBarItem>
+                <TextBlock Name="StatusBar" Text="Ready"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

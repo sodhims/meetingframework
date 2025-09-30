@@ -1,0 +1,14 @@
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.GeneratedMSBuildEditorConfig.editorconfig
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.AssemblyInfoInputs.cache
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.AssemblyInfo.cs
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.csproj.CoreCompileInputs.cache
+c:\MeetingFramework\bin\Debug\net10.0\MeetingFramework.exe
+c:\MeetingFramework\bin\Debug\net10.0\MeetingFramework.deps.json
+c:\MeetingFramework\bin\Debug\net10.0\MeetingFramework.runtimeconfig.json
+c:\MeetingFramework\bin\Debug\net10.0\MeetingFramework.dll
+c:\MeetingFramework\bin\Debug\net10.0\MeetingFramework.pdb
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.dll
+c:\MeetingFramework\obj\Debug\net10.0\refint\MeetingFramework.dll
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.pdb
+c:\MeetingFramework\obj\Debug\net10.0\MeetingFramework.genruntimeconfig.cache
+c:\MeetingFramework\obj\Debug\net10.0\ref\MeetingFramework.dll

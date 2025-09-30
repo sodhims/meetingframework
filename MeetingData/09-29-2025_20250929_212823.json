@@ -1,0 +1,64 @@
+{
+  "meetingDate": "09/29/2025",
+  "facilitator": "John Smith",
+  "attendees": [
+    "Alice Johnson",
+    "Bob Williams",
+    "Charlie Davis",
+    "Diana Miller",
+    "Eric Brown"
+  ],
+  "incomingTasks": [
+    {
+      "who": "Alice Johnson",
+      "what": "Create wireframes for mobile application",
+      "when": "11/06/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    },
+    {
+      "who": "Bob Williams",
+      "what": "Implement authentication module",
+      "when": "11/08/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    },
+    {
+      "who": "Charlie Davis",
+      "what": "Optimize database queries for report generation",
+      "when": "11/05/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    },
+    {
+      "who": "Diana Miller",
+      "what": "Coordinate with vendors for equipment delivery",
+      "when": "11/15/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    },
+    {
+      "who": "Eric Brown",
+      "what": "Conduct code review for feature branch",
+      "when": "11/01/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    },
+    {
+      "who": "Alice Johnson",
+      "what": "Prepare presentation for stakeholder meeting",
+      "when": "11/12/2024",
+      "status": "In Progress",
+      "notes": "From meeting 10/30/2024"
+    }
+  ],
+  "discussionPoints": [
+    "this is a test point",
+    "this is a second point",
+    "this is the fourth point ",
+    "this is the fifth point",
+    "this is the sixth point"
+  ],
+  "newTasks": [],
+  "createdAt": "2025-09-29T21:28:23.2357576-04:00"
+}
